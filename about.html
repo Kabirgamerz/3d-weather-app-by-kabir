@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Atmosfera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail"></div>
+  <div class="bg-world"><div class="bg-layer bg-layer-1"></div><div class="bg-layer bg-layer-2"></div></div>
+  <div class="bg-noise"></div>
+  <canvas id="particle-canvas"></canvas>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-dot"></div>Atmosfera</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="forecast.html">Forecast</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="forecast.html" onclick="toggleMenu()">Forecast</a>
+    <a href="about.html" class="active" onclick="toggleMenu()">About</a>
+  </div>
+  <div class="error-toast" id="errorToast"></div>
+
+  <div class="page-wrapper">
+    <main>
+      <div class="container">
+        <section class="about-page">
+
+          <div class="page-title-block">
+            <span class="page-eyebrow">THE PROJECT</span>
+            <h1 class="page-title">About<br/>Atmosfera</h1>
+            <p class="page-sub">An immersive weather experience built with HTML, CSS, JavaScript and the OpenWeatherMap API.</p>
+          </div>
+
+          <div class="about-grid">
+
+            <!-- What is it -->
+            <div class="about-card wide">
+              <span class="about-card-tag">OVERVIEW</span>
+              <h2>What is Atmosfera?</h2>
+              <p>Atmosfera is a cinematic weather web application that transforms how you experience weather data. Instead of a static UI, the entire visual world — background gradient, particle system, 3D orb colours, and lighting — shifts dynamically when you search a city. Search a rainy city and the background turns deep blue with animated rain particles. Search a sunny city and the world turns warm amber with floating light motes.</p>
+              <p>Built as a frontend internship project, it demonstrates real API integration using JavaScript's <code style="background:var(--glass);padding:2px 8px;border-radius:6px;font-family:var(--font-mono);">fetch()</code> and <code style="background:var(--glass);padding:2px 8px;border-radius:6px;font-family:var(--font-mono);">async/await</code>, canvas-based particle systems, 3D CSS transforms, and dynamic theming via CSS variables.</p>
+            </div>
+
+            <!-- How API works -->
+            <div class="about-card wide">
+              <span class="about-card-tag">API INTEGRATION</span>
+              <h2>How Weather Data is Fetched</h2>
+              <p>The app uses the <strong>OpenWeatherMap REST API</strong>. When you search a city, JavaScript sends an HTTP GET request to OpenWeatherMap's servers. The response comes back as a JSON object containing all weather data, which is then parsed and injected into the DOM.</p>
+
+              <div class="api-flow">
+                <div class="flow-node"><span class="flow-node-ico">⌨️</span><span class="flow-node-lbl">User searches</span></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-node-ico">⚡</span><span class="flow-node-lbl">fetch() called</span></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-node-ico">🌐</span><span class="flow-node-lbl">HTTP request</span></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-node-ico">📡</span><span class="flow-node-lbl">JSON response</span></div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-node"><span class="flow-node-ico">🎨</span><span class="flow-node-lbl">DOM updated</span></div>
+              </div>
+
+              <div class="code-block">
+<span class="code-keyword">async function</span> <span class="code-fn">fetchWeather</span>(city) {<br/>
+&nbsp;&nbsp;<span class="code-keyword">const</span> url = <span class="code-str">`https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${API_KEY}`</span>;<br/>
+&nbsp;&nbsp;<span class="code-keyword">const</span> response = <span class="code-keyword">await</span> fetch(url); <span class="code-comment">// send HTTP request</span><br/>
+&nbsp;&nbsp;<span class="code-keyword">const</span> data = <span class="code-keyword">await</span> response.json(); <span class="code-comment">// parse JSON</span><br/>
+&nbsp;&nbsp;<span class="code-fn">renderWeather</span>(data); <span class="code-comment">// inject into DOM</span><br/>
+&nbsp;&nbsp;<span class="code-fn">applyWorld</span>(data.weather[0].main); <span class="code-comment">// change theme</span><br/>
+}
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div class="about-card">
+              <span class="about-card-tag">FEATURES</span>
+              <h2>What it Does</h2>
+              <div class="tech-row">
+                <div class="tech-item"><span class="tech-ico">🌍</span><div><span class="tech-name">Any City Search</span><span class="tech-desc">Real-time weather for any city globally.</span></div></div>
+                <div class="tech-item"><span class="tech-ico">📅</span><div><span class="tech-name">5-Day Forecast</span><span class="tech-desc">Extended outlook + hourly 24hr strip.</span></div></div>
+                <div class="tech-item"><span class="tech-ico">📍</span><div><span class="tech-name">Geolocation</span><span class="tech-desc">Auto-detect your current city.</span></div></div>
+                <div class="tech-item"><span class="tech-ico">🌡️</span><div><span class="tech-name">°C / °F Toggle</span><span class="tech-desc">Switch units with live re-fetch.</span></div></div>
+              </div>
+            </div>
+
+            <!-- Tech stack -->
+            <div class="about-card">
+              <span class="about-card-tag">TECH STACK</span>
+              <h2>Built With</h2>
+              <div class="tech-row">
+                <div class="tech-item"><span class="tech-ico">🌐</span><div><span class="tech-name">HTML5</span><span class="tech-desc">Semantic structure, ARIA labels, canvas element.</span></div></div>
+                <div class="tech-item"><span class="tech-ico">🎨</span><div><span class="tech-name">CSS3</span><span class="tech-desc">CSS variables, 3D transforms, glassmorphism, animations.</span></div></div>
+                <div class="tech-item"><span class="tech-ico">⚡</span><div><span class="tech-name">JavaScript ES6+</span><span class="tech-desc">async/await, Canvas API, Geolocation API, DOM manipulation.</span></div></div>
+                <div class="tech-item"><span class="tech-ico">📡</span><div><span class="tech-name">OpenWeatherMap API</span><span class="tech-desc">Free REST API — current weather + 5-day forecast.</span></div></div>
+              </div>
+            </div>
+
+          </div>
+
+          <div style="text-align:center;margin-top:32px;">
+            <a href="index.html" class="search-btn" style="display:inline-flex;text-decoration:none;padding:16px 32px;">
+              <i class="fas fa-arrow-left"></i> Back to Weather
+            </a>
+          </div>
+
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>ATMOSFERA © 2025 — Powered by OpenWeatherMap</p>
+      <div class="footer-links">
+        <a href="index.html">Home</a><a href="forecast.html">Forecast</a><a href="about.html">About</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
